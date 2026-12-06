@@ -843,6 +843,22 @@ abstract final class Pref {
   static double get bufferSize =>
       _setting.get(SettingBoxKey.bufferSize, defaultValue: 4.0);
 
+  /// 是否启用下载分片并发。当前下载链路是否支持分片由下载源决定。
+  static bool get parallelDownload =>
+      _setting.get(SettingBoxKey.parallelDownload, defaultValue: false);
+
+  /// 下载分片并发数，限制为 1～16。
+  static int get downloadConcurrency {
+    final value = _setting.get(SettingBoxKey.downloadConcurrency, defaultValue: 4);
+    return (value as int).clamp(1, 16);
+  }
+
+  /// MPV 视频解码线程数，0 表示自动。
+  static int get playerDecodeThreads {
+    final value = _setting.get(SettingBoxKey.playerDecodeThreads, defaultValue: 0);
+    return (value as int).clamp(0, 16);
+  }
+
   static double get bufferSec =>
       _setting.get(SettingBoxKey.bufferSec, defaultValue: 16.0);
 
