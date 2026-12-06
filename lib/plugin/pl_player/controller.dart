@@ -842,8 +842,10 @@ class PlPlayerController with BlockConfigMixin, AudioNormalizationMixin {
 
   Future<Player> _initPlayer() async {
     assert(_videoPlayerController == null);
+    final decodeThreads = Pref.playerDecodeThreads;
     final opt = {
       'video-sync': Pref.videoSync,
+      if (decodeThreads > 0) 'vd-lavc-threads': decodeThreads.toString(),
       if (Platform.isAndroid) 'ao': Pref.audioOutput,
     };
     final autosync = Pref.autosync;
