@@ -61,6 +61,15 @@ List<SettingsModel> get playSettings => [
       },
       onTap: audioNormalization,
     ),
+  getVideoFilterSelectModel(
+    title: '视频解码线程数',
+    subtitle: '0 表示自动，1～16 表示手动指定；修改后下次创建播放器时生效',
+    key: SettingBoxKey.playerDecodeThreads,
+    values: List<int>.generate(17, (index) => index),
+    defaultValue: 0,
+    isFilter: false,
+    suffix: '线程',
+  ),
   NormalModel(
     title: '超分辨率',
     leading: const Icon(Icons.stay_current_landscape_outlined),

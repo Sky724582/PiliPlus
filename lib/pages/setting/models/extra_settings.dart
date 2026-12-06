@@ -61,6 +61,22 @@ List<SettingsModel> get extraSettings => [
       defaultVal: Pref.enableDocProvider,
       onChanged: AndroidHelper.updateDocProvider,
     ),
+  const SwitchModel(
+    title: '分片并发下载',
+    subtitle: '为支持分片/范围请求的下载源启用并发下载',
+    leading: Icon(Icons.downloading_outlined),
+    setKey: SettingBoxKey.parallelDownload,
+    defaultVal: false,
+  ),
+  getVideoFilterSelectModel(
+    title: '下载并发数',
+    subtitle: '同时下载的分片数量，范围 1～16；设置为 1 时相当于单并发',
+    key: SettingBoxKey.downloadConcurrency,
+    values: List<int>.generate(16, (index) => index + 1),
+    defaultValue: 4,
+    isFilter: false,
+    suffix: '个',
+  ),
   SplitModel(
     normalModel: const NormalModel.split(
       title: '空降助手',
